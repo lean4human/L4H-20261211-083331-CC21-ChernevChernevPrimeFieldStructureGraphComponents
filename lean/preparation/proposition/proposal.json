@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every prime $p$ other than $2$, $3$, and $7$, the structure graph of $\\mathbb{Z}/p\\mathbb{Z}$ has strictly more than $p$ weakly connected components.",
+      "id": "prime-domain-and-exceptions",
+      "lean_fragment": "∀ p : ℕ, Nat.Prime p → p ≠ 2 → p ≠ 3 → p ≠ 7 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The structure graph of $\\mathbb{Z}/p\\mathbb{Z}$ has vertex set $(\\mathbb{Z}/p\\mathbb{Z})^2$ and the directed edge $(a,b)\\to(a+b,ab)$ from each vertex. Weak connectivity means connectivity after forgetting edge directions.",
+      "id": "structure-graph-definition",
+      "lean_fragment": "∀ i j : Fin length,\n          j.val = (i.val + 1) % length →\n            ((vertices i).1 + (vertices i).2, (vertices i).1 * (vertices i).2) =\n              vertices j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Every component of this finite functional graph contains exactly one directed cycle. Its only loops are $(a,0)\\to(a,0)$, one for each $a\\in\\mathbb{Z}/p\\mathbb{Z}$.",
+      "id": "weak-components-and-loops",
+      "lean_fragment": "1 < length ∧ Function.Injective vertices ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Thus the conjecture is equivalent to the existence of a directed cycle of length greater than one for every such prime.",
+      "id": "nontrivial-closed-directed-cycle",
+      "lean_fragment": "∃ (length : ℕ) (vertices : Fin length → ZMod p × ZMod p),\n      1 < length ∧ Function.Injective vertices ∧\n        ∀ i j : Fin length,\n          j.val = (i.val + 1) % length →\n            ((vertices i).1 + (vertices i).2, (vertices i).1 * (vertices i).2) =\n              vertices j",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-31a1acdb57e6420801c60792cc8bf83866b64dc0",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement quantifies over all prime moduli other than two, three and seven. It expresses the extra weak component as a closed directed cycle of length greater than one through distinct ordered pairs in the prime field.",
+      "credit": "Andrey M. Chernev and Nikolay A. Chernev posed Hypothesis Five dot Five, proved two congruence cases and reported finite computations for the remaining congruence class. The paper credits A. Lipkovski with introducing the structure graph construction.",
+      "motivation": "The number of weakly connected components of a finite ring structure graph is bounded below by the number of ring elements. This conjecture would identify exactly which prime fields attain that lower bound and would settle the prime field case of the finite ring classification.",
+      "statement": "For every prime $p$ other than $2$, $3$, and $7$, the structure graph of $\\mathbb{Z}/p\\mathbb{Z}$ has strictly more than $p$ weakly connected components.\n\nEvery component of this finite functional graph contains exactly one directed cycle. Its only loops are $(a,0)\\to(a,0)$, one for each $a\\in\\mathbb{Z}/p\\mathbb{Z}$. Thus the conjecture is equivalent to the existence of a directed cycle of length greater than one for every such prime.",
+      "title": "Chernev and Chernev’s conjecture on prime field structure graph components"
+    },
+    "zh": {
+      "contribution": "形式命题量化异于二、三、七的所有素数，用素域中互异有序对组成的闭合有向圈表达额外弱连通分支。该有向圈的长度必须大于一。",
+      "credit": "安德烈·M·切尔涅夫与尼古拉·A·切尔涅夫提出假设五点五，证明两个同余情形并报告剩余同余类的有限计算。论文将结构图构造归功于 A. 利普科夫斯基。",
+      "motivation": "有限环的结构图至少有与环元素数相同的弱连通分支。这个猜想将确定哪些素域达到该下界，解决有限环分类问题中的素域情形。",
+      "statement": "对每个异于 $2$、$3$、$7$ 的素数 $p$，$\\mathbb{Z}/p\\mathbb{Z}$ 的结构图的弱连通分支数严格大于 $p$。\n\n这个有限函数图的每个弱连通分支恰含一个有向圈。其自环恰为 $(a,0)\\to(a,0)$，每个 $a\\in\\mathbb{Z}/p\\mathbb{Z}$ 对应一个。因此，该猜想等价于对每个这样的素数，结构图都存在长度大于一的有向圈。",
+      "title": "切尔涅夫与切尔涅夫的素域结构图连通分支猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-083331-CC21-ChernevChernevPrimeFieldStructureGraphComponents",
+  "review_scope": {
+    "boundary_cases": "The hypotheses exclude the three exceptional prime moduli and primality rules out zero and one. The length condition excludes empty lists and loops. The last position has the first position as its cyclic successor.",
+    "correspondence": {
+      "conclusion": "Each eligible prime field has a directed cycle of length greater than one. The witnesses are a length and an injective cyclic list with every directed successor edge.",
+      "correspondence": "Each weak component of a finite functional graph has exactly one directed cycle. There is one fixed point per residue, since the first coordinate of a fixed pair forces its second coordinate to be zero. Consequently, an additional component exists exactly when its cycle has length greater than one.",
+      "definitions": "Section Two defines weak connectivity by forgetting orientations. Definition Three dot One directs each ordered pair to its sum and product, in that order. Statement Three dot Five identifies the loop components.",
+      "hypotheses": "The modulus is a natural prime different from two, three and seven. The published statement has neither a finite cutoff nor an additional congruence assumption.",
+      "reviewer": "site-review-5Dkzul6tDl8sLIKCBvsEe_b7bxiC89r6xknz_I52-e4",
+      "scope": "This is the prime field conjecture independently stated by the Chernevs. The general finite ring classification and the separate extension field conjecture have distinct source positions and target scopes.",
+      "source_statement": "Section Five, Hypothesis Five dot Five on page eight, asserts that the residue ring modulo every prime other than two, three and seven has strictly more weakly connected components than its number of elements."
+    },
+    "dependencies": "The frozen file imports Mathlib. The source correspondence uses the elementary finite functional graph decomposition from Section Two and the loop description in Statement Three dot Five.",
+    "domains": "The outer variable is a natural prime. The vertices are ordered pairs in the residue ring modulo that prime. The finite indexing domain covers exactly the positions of the witnessed cycle.",
+    "nonvacuity": "Five is an eligible prime and the source provides an example for it. For any proposed length greater than one, each finite index has a unique successor modulo that length, so the edge implication requires every edge.",
+    "preparer": "site-publication-31a1acdb57e6420801c60792cc8bf83866b64dc0",
+    "reviewer": "site-review-5Dkzul6tDl8sLIKCBvsEe_b7bxiC89r6xknz_I52-e4",
+    "source_sha256": "c74d453eff76020f217d03b64007f9714d5838e720a655ef195eb4be5933204f",
+    "target_digest": "36266b8b07f96895b6f2fc1fe9417e539a1c835bbf766f385d2b0528d95dcfcb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Andrey M. Chernev",
+      "Nikolay A. Chernev"
+    ],
+    "locator": "Hypothesis Five dot Five in Section Five, page eight. The graph is defined in Definition Three dot One, page three.",
+    "path": "README.md",
+    "prior_credit": "Andrey M. Chernev and Nikolay A. Chernev posed the conjecture. They proved two congruence cases in Theorems Five dot Three and Five dot Four and reported finite computations for the remaining congruence class. They credit A. Lipkovski with introducing the structure graph construction.",
+    "revision": "31a1acdb57e6420801c60792cc8bf83866b64dc0",
+    "sha256": "c74d453eff76020f217d03b64007f9714d5838e720a655ef195eb4be5933204f"
+  },
+  "source_digest": "c74d453eff76020f217d03b64007f9714d5838e720a655ef195eb4be5933204f",
+  "sources": {
+    "README.md": {
+      "sha256": "c74d453eff76020f217d03b64007f9714d5838e720a655ef195eb4be5933204f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ p : ℕ, Nat.Prime p → p ≠ 2 → p ≠ 3 → p ≠ 7 →\n    ∃ (length : ℕ) (vertices : Fin length → ZMod p × ZMod p),\n      1 < length ∧ Function.Injective vertices ∧\n        ∀ i j : Fin length,\n          j.val = (i.val + 1) % length →\n            ((vertices i).1 + (vertices i).2, (vertices i).1 * (vertices i).2) =\n              vertices j\n",
+    "state": "preparing",
+    "target_digest": "36266b8b07f96895b6f2fc1fe9417e539a1c835bbf766f385d2b0528d95dcfcb"
+  },
+  "target_id": "proposition"
+}
