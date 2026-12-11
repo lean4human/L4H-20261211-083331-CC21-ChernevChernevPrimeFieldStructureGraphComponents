@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-083331-CC21-ChernevChernevPrimeFieldStructureGraphComponents",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every prime $p$ other than $2$, $3$, and $7$, the structure graph of $\\mathbb{Z}/p\\mathbb{Z}$ has strictly more than $p$ weakly connected components.\n\nEvery component of this finite functional graph contains exactly one directed cycle. Its only loops are $(a,0)\\to(a,0)$, one for each $a\\in\\mathbb{Z}/p\\mathbb{Z}$. Thus the conjecture is equivalent to the existence of a directed cycle of length greater than one for every such prime.",
+          "title": "Chernev and Chernev’s conjecture on prime field structure graph components",
+          "value": "A proof would complete the prime field case of the authors’ finite ring classification by determining exactly which prime fields attain the minimum number of weakly connected components in their structure graphs."
+        },
+        "zh": {
+          "statement": "对每个异于 $2$、$3$、$7$ 的素数 $p$，$\\mathbb{Z}/p\\mathbb{Z}$ 的结构图的弱连通分支数严格大于 $p$。\n\n这个有限函数图的每个弱连通分支恰含一个有向圈。其自环恰为 $(a,0)\\to(a,0)$，每个 $a\\in\\mathbb{Z}/p\\mathbb{Z}$ 对应一个。因此，该猜想等价于对每个这样的素数，结构图都存在长度大于一的有向圈。",
+          "title": "切尔涅夫与切尔涅夫的素域结构图连通分支猜想",
+          "value": "证明该猜想将确定哪些素域的结构图达到弱连通分支数的下界，从而解决作者对有限环进行分类时的素域情形。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Andrey M. Chernev",
+          "Nikolay A. Chernev"
+        ],
+        "locator": "Hypothesis Five dot Five in Section Five, page eight. The graph is defined in Definition Three dot One, page three.",
+        "path": "README.md",
+        "prior_credit": "Andrey M. Chernev and Nikolay A. Chernev posed the conjecture. They proved two congruence cases in Theorems Five dot Three and Five dot Four and reported finite computations for the remaining congruence class. They credit A. Lipkovski with introducing the structure graph construction.",
+        "revision": "31a1acdb57e6420801c60792cc8bf83866b64dc0",
+        "sha256": "c74d453eff76020f217d03b64007f9714d5838e720a655ef195eb4be5933204f"
+      },
+      "state": "preparing",
+      "target_digest": "36266b8b07f96895b6f2fc1fe9417e539a1c835bbf766f385d2b0528d95dcfcb"
+    }
+  }
 }
