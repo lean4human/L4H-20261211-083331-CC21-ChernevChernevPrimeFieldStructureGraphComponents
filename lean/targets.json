@@ -24,6 +24,30 @@
           "value": "证明该猜想将确定哪些素域的结构图达到弱连通分支数的下界，从而解决作者对有限环进行分类时的素域情形。"
         }
       },
+      "review": {
+        "boundary_cases": "The hypotheses exclude the three exceptional prime moduli and primality rules out zero and one. The length condition excludes empty lists and loops. The last position has the first position as its cyclic successor.",
+        "correspondence": {
+          "conclusion": "Each eligible prime field has a directed cycle of length greater than one. The witnesses are a length and an injective cyclic list with every directed successor edge.",
+          "correspondence": "Each weak component of a finite functional graph has exactly one directed cycle. There is one fixed point per residue, since the first coordinate of a fixed pair forces its second coordinate to be zero. Consequently, an additional component exists exactly when its cycle has length greater than one.",
+          "definitions": "Section Two defines weak connectivity by forgetting orientations. Definition Three dot One directs each ordered pair to its sum and product, in that order. Statement Three dot Five identifies the loop components.",
+          "hypotheses": "The modulus is a natural prime different from two, three and seven. The published statement has neither a finite cutoff nor an additional congruence assumption.",
+          "reviewer": "site-review-5Dkzul6tDl8sLIKCBvsEe_b7bxiC89r6xknz_I52-e4",
+          "scope": "This is the prime field conjecture independently stated by the Chernevs. The general finite ring classification and the separate extension field conjecture have distinct source positions and target scopes.",
+          "source_statement": "Section Five, Hypothesis Five dot Five on page eight, asserts that the residue ring modulo every prime other than two, three and seven has strictly more weakly connected components than its number of elements."
+        },
+        "dependencies": "The frozen file imports Mathlib. The source correspondence uses the elementary finite functional graph decomposition from Section Two and the loop description in Statement Three dot Five.",
+        "domains": "The outer variable is a natural prime. The vertices are ordered pairs in the residue ring modulo that prime. The finite indexing domain covers exactly the positions of the witnessed cycle.",
+        "evidence": {
+          "audit_sha256": "e549f88a13b5e80901bc5a06f3d701eed363c62e1f4b8e77a5bab9208f705278",
+          "owner_pull_request": 1,
+          "proposal_sha256": "aba0e07ce454d4878e15d1f65808fe3d85025615456366a332dc03028bdf45bf"
+        },
+        "nonvacuity": "Five is an eligible prime and the source provides an example for it. For any proposed length greater than one, each finite index has a unique successor modulo that length, so the edge implication requires every edge.",
+        "preparer": "site-publication-31a1acdb57e6420801c60792cc8bf83866b64dc0",
+        "reviewer": "site-review-5Dkzul6tDl8sLIKCBvsEe_b7bxiC89r6xknz_I52-e4",
+        "source_sha256": "c74d453eff76020f217d03b64007f9714d5838e720a655ef195eb4be5933204f",
+        "target_digest": "36266b8b07f96895b6f2fc1fe9417e539a1c835bbf766f385d2b0528d95dcfcb"
+      },
       "source": {
         "authors": [
           "Andrey M. Chernev",
@@ -35,7 +59,7 @@
         "revision": "31a1acdb57e6420801c60792cc8bf83866b64dc0",
         "sha256": "c74d453eff76020f217d03b64007f9714d5838e720a655ef195eb4be5933204f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "36266b8b07f96895b6f2fc1fe9417e539a1c835bbf766f385d2b0528d95dcfcb"
     }
   }
